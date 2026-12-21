@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d12">
+<title>Atrsaw Play</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080d12;color:#fff}
+header{background:#111923;padding:18px 5%;display:flex;
+justify-content:space-between;align-items:center;
+border-bottom:1px solid #26343d}
+.logo{font-size:23px;font-weight:bold;color:#20db91}
+nav{display:flex;gap:8px;align-items:center}
+button{cursor:pointer;border:0;border-radius:8px;
+padding:11px 14px;font-weight:bold}
+nav button{background:transparent;color:white}
+.lang{background:#19382f;color:#20db91}
+.hero{padding:40px 5%;background:linear-gradient(120deg,#102b25,#17132c)}
+.hero h1{font-size:30px;margin-bottom:12px}
+.hero p{color:#bbc9c8;line-height:1.6}
+.container{padding:25px 5%;max-width:1100px;margin:auto}
+h2{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:#111c25;border:1px solid #26343d;
+border-radius:13px;padding:22px}
+.card h3{color:#20db91;margin-bottom:12px}
+.card p{color:#b7c3cb;line-height:1.6}
+.action{background:#20db91;color:#07120d;margin-top:17px}
+.action:hover{background:#14b77a}
+.matches{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.match{background:#111c25;padding:18px;border-radius:10px;
+border:1px solid #26343d}
+.match small{color:#20db91}
+.match p{margin-top:10px;font-weight:bold}
+.game{text-align:center;padding:30px}
+.multiplier{font-size:55px;font-weight:bold;color:#20db91;margin:25px}
+.points{color:#c4d0d5;margin:12px}
+.hidden{display:none}
+footer{text-align:center;padding:28px;color:#8c9aa3;
+border-top:1px solid #26343d;margin-top:35px}
+@media(max-width:650px){
+.grid,.matches{grid-template-columns:1fr}
+.hero h1{font-size:25px}
+nav{gap:2px}
+nav button{padding:9px 7px;font-size:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">✦ ATRSAW PLAY</div>
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('sports')">Sports</button>
+<button onclick="showPage('game')">Games</button>
+<button class="lang" onclick="toggleLang()" id="lang">አማ</button>
+</nav>
+</header>
+
+<section class="hero">
+<h1 id="welcome">Welcome to Atrsaw Play</h1>
+<p id="subtitle">Sports information, match analysis and fun demo games.</p>
+</section>
+
+<main class="container">
+
+<section id="home">
+<h2>Explore Atrsaw Play</h2>
+<div class="grid">
+
+<div class="card">
+<h3>⚽ Sports Center</h3>
+<p>Explore football matches, scores and sports information.</p>
+<button class="action" onclick="showPage('sports')">Explore Sports</button>
+</div>
+
+<div class="card">
+<h3>✈️ Aviator Demo</h3>
+<p>Try a multiplier simulation using virtual points only.</p>
+<button class="action" onclick="showPage('game')">Play Demo</button>
+</div>
+
+<div class="card">
+<h3>📊 Match Analysis</h3>
+<p>Learn about team performance and match statistics.</p>
+<button class="action" onclick="showPage('sports')">View Matches</button>
+</div>
+
+</div>
+</section>
+
+<section id="sports" class="hidden">
+<h2>⚽ Sports Center</h2>
+<p style="color:#aab8c0;margin-bottom:15px">
+Sample matches – not live results.
+</p>
+<div class="matches">
+<div class="match"><small>DEMO MATCH</small><p>Team A ⚽ Team B</p></div>
+<div class="match"><small>DEMO MATCH</small><p>Team C ⚽ Team D</p></div>
+<div class="match"><small>DEMO MATCH</small><p>Team E ⚽ Team F</p></div>
+<div class="match"><small>DEMO MATCH</small><p>Team G ⚽ Team H</p></div>
+</div>
+</section>
+
+<section id="game" class="hidden">
+<div class="card game">
+<h2>Aviator Demo ✈️</h2>
+<p class="points">Virtual points: <b id="balance">1000</b></p>
+<div class="multiplier" id="multiplier">1.00x</div>
+<p id="status">Ready to start the simulation?</p>
+<button class="action" id="start" onclick="startGame()">Start Demo</button>
+<p style="font-size:12px;color:#82929b;margin-top:18px">
+Simulation only. No real money or cash prizes.
+</p>
+</div>
+</section>
+
+</main>
+
+<footer>
+<b style="color:#20db91">ATRSAW PLAY</b>
+<p style="margin-top:10px">Sports • Analysis • Demo Games</p>
+<p style="margin-top:10px;font-size:12px">
+Virtual points only. No real-money gambling.
+</p>
+<p style="margin-top:10px">© 2026 Atrsaw Play</p>
+</footer>
+
+<script>
+let amharic=false;
+let balance=1000;
+let running=false;
+
+function showPage(page){
+['home','sports','game'].forEach(id=>{
+document.getElementById(id).classList.toggle('hidden',id!==page);
+});
+}
+
+function toggleLang(){
+amharic=!amharic;
+document.getElementById('lang').textContent=amharic?'EN':'አማ';
+document.getElementById('welcome').textContent=
+amharic?'እንኳን ወደ Atrsaw Play በደህና መጡ':'Welcome to Atrsaw Play';
+document.getElementById('subtitle').textContent=
+amharic?'የስፖርት መረጃ፣ ትንተና እና የሙከራ ጨዋታዎች።':
+'Sports information, match analysis and fun demo games.';
+}
+
+function startGame(){
+if(running)return;
+if(balance<10){
+document.getElementById('status').textContent='Demo points finished.';
+return;
+}
+running=true;
+balance-=10;
+document.getElementById('balance').textContent=balance;
+document.getElementById('start').disabled=true;
+document.getElementById('status').textContent='Simulation running...';
+document.getElementById('multiplier').style.color='#20db91';
+let value=1;
+let crash=1+Math.random()*5;
+
+let timer=setInterval(()=>{
+value+=0.04+value*0.015;
+document.getElementById('multiplier').textContent=value.toFixed(2)+'x';
+
+if(value>=crash){
+clearInterval(timer);
+document.getElementById('status').textContent='Simulation ended. No real prize.';
+document.getElementById('multiplier').style.color='#ff6262';
+document.getElementById('start').disabled=false;
+document.getElementById('start').textContent='Try Again';
+running=false;
+}
+},100);
+}
+</script>
+
+</body>
+</html>
